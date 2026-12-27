@@ -3,6 +3,7 @@
 import { FairyLights, PageDecor } from './page-decor'
 import { BACKGROUNDS, type Decor } from '@/lib/cake-options'
 import { SoundToggle } from './sound-toggle'
+import { ThemeToggle } from './theme-toggle'
 
 // left %, top %, size, tilt: placed by hand so they never form a pattern
 const STARS = [
@@ -14,11 +15,13 @@ const STARS = [
 ]
 const STAR_COLORS = ['#f5c94a', '#f48fb1', '#f5c94a', '#8fb8e8']
 
+
+
 export function PartyShell({ decor, children }: { decor: Decor; children: React.ReactNode }) {
   const bg = BACKGROUNDS[decor.bg] ?? BACKGROUNDS[0]
 
   return (
-    <div className="relative min-h-dvh overflow-clip transition-[background] duration-500" style={{ background: bg.css }}>
+    <div className="party-bg relative min-h-dvh overflow-clip transition-[background] duration-500" style={{ background: bg.css }}>
       {STARS.map(([x, y, size, turn], i) => (
         <svg key={i} aria-hidden viewBox="0 0 40 40" className="pointer-events-none absolute"
           style={{ left: `${x}%`, top: `${y}%`, width: size, rotate: `${turn}deg` }}
@@ -52,6 +55,7 @@ export function PartyShell({ decor, children }: { decor: Decor; children: React.
       </div>
 
       <SoundToggle />
+      <ThemeToggle />
       <main className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center px-4 pb-24 pt-24 sm:pt-32">
         <PageDecor extras={decor.extras ?? []} />
         {children}

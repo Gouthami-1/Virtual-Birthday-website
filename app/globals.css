@@ -297,3 +297,20 @@
 .chunky.y2k { border: 2px solid #7b4fb5; background: linear-gradient(#fff 0%, #ffc3e8 46%, #f27fcb 52%, #ffb5e6 100%); box-shadow: 0 0 0 3px #e8ecf5, 0 0 0 5px #9aa3bd, 0 8px 14px #7b4fb555, inset 0 2px 6px #fff; }
 @keyframes smoke { from { opacity: .7; transform: translateY(0) scale(.6) } to { opacity: 0; transform: translateY(-55px) scale(2) } }
 .smoke { transform-box: fill-box; transform-origin: center; animation: smoke 2.2s ease-out 2 both; }
+
+/* dark theme */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #1c1b2e;
+  --foreground: #f4efff;
+  --card: #2a2944;
+  --card-foreground: #f4efff;
+  --muted: #35334f;
+  --muted-foreground: #bdbbdc;
+  --border: #f4efff;
+}
+[data-theme='dark'] .party-bg { background: #1c1b2e !important; }
+/* bright buttons and yellow boxes keep dark lettering so they stay readable */
+[data-theme='dark'] .chunky,
+[data-theme='dark'] .bg-accent { color: #2a2d4a; }
+[data-theme='dark'] .heading-outline { -webkit-text-stroke-color: #3a3f63; text-shadow: 0 4px 0 #000; }

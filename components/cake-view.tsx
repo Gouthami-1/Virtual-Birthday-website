@@ -13,7 +13,7 @@ import {
   type Decor,
 } from '@/lib/cake-options'
 import { markWished, saveOwnerKey, useHasWished, useOwnerKey } from '@/lib/owner-keys'
-import { cheer, holdMusic, playWish, sfx } from '@/lib/sfx'
+import { holdMusic, playWish, sfx } from '@/lib/sfx'
 import { BlowButton } from './blow-button'
 import { CakeArt, type CakeCandle } from './cake/cake-art'
 import { HatFace } from './hat-face'
@@ -65,7 +65,6 @@ export function CakeView({ slug }: { slug: string }) {
   const [decorated, setDecorated] = useState(true)
   useEffect(() => setDecorated(localStorage.getItem(`decorated-${slug}`) === '1'), [slug])
   const [ownerError, setOwnerError] = useState<string | null>(null)
-  const [celebrate, setCelebrate] = useState(false)
 
   useEffect(() => {
     setOrigin(window.location.origin)
@@ -105,8 +104,6 @@ export function CakeView({ slug }: { slug: string }) {
     if (friends <= Number(localStorage.getItem(key) ?? 0)) return
     localStorage.setItem(key, String(friends))
     setBlown(false)
-    setCelebrate(true)
-    void cheer() // if the browser blocks sound, it plays on the first tap
   }, [data, isOwner, slug])
 
   useEffect(
@@ -263,7 +260,7 @@ export function CakeView({ slug }: { slug: string }) {
       <HatFace photoUrl={data.photoUrl} />
 
       <div className="mt-2 w-full max-w-md">
-        {(blown || celebrate) && (
+        {blown && (
           <p role="status" className="sticker-card pop-in mx-auto w-fit !bg-accent px-5 py-2 text-center text-3xl font-bold">
             Happy Birthday, little human!
           </p>
@@ -421,6 +418,16 @@ export function CakeView({ slug }: { slug: string }) {
         </section>
       )}
 
+      {isOwner && data.candles.length > 1 && !blown && (
+        <BlowButton
+          count={data.candles.length}
+          onBlown={() => {
+            setBlown(true)
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+          }}
+        />
+      )}
+
       {isOwner && decorated && (
         <section className="sticker-card mt-4 flex w-full flex-col gap-5 p-5" aria-label="Share">
           <div className="flex flex-col gap-2">
@@ -465,15 +472,6 @@ export function CakeView({ slug }: { slug: string }) {
         </section>
       )}
 
-      {isOwner && data.candles.length > 1 && !blown && (
-        <BlowButton
-          count={data.candles.length}
-          onBlown={() => {
-            setBlown(true)
-            window.scrollTo({ top: 0, behavior: 'smooth' })
-          }}
-        />
-      )}
     </PartyShell>
   )
 }

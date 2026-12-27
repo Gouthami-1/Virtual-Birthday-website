@@ -23,7 +23,8 @@ export function SoundToggle() {
     <button
       ref={ref}
       type="button"
-      className="chunky chunky-yellow fixed bottom-4 right-3 z-50 !px-3 !py-2 !text-lg"
+      className="chunky chunky-yellow !px-3 !py-2 !text-lg"
+      style={{ position: 'fixed', left: 12, top: 12, zIndex: 50 }}
       aria-label={muted ? 'Turn music and sounds on' : 'Mute music and sounds'}
       aria-pressed={!muted}
       onClick={() => {

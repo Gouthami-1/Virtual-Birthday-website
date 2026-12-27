@@ -60,7 +60,7 @@ export function BlowButton({ onBlown, count }: { onBlown: () => void; count: num
   }
   return (
     <div className="mb-3 mt-12 flex flex-col items-center gap-2">
-      <button type="button" className="chunky y2k !px-8 !py-3 !text-2xl" onClick={listen}>{count > 1 ? 'Blow your candles' : 'Blow your candle'} {count === 2 ? 'Blow your candle' : 'Blow the candles'}</button>
+      <button type="button" className="chunky y2k !px-8 !py-3 !text-2xl" onClick={listen}>Blow your candle</button>
       <p role="status">{msg}</p>
     </div>
   )
